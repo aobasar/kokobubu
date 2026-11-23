@@ -110,6 +110,7 @@ struct WelcomeView: View {
                 Button(action: onHow) {
                     Text("How it works") + Text(verbatim: " ›")
                 }
+                .accessibilityLabel(Text("How it works"))
                 .font(.subheadline)
                 .foregroundStyle(Color.sheetMuted)
                 .frame(maxWidth: .infinity)
@@ -129,7 +130,8 @@ struct HowView: View {
     private var cards: [(icon: String, title: String, text: String)] {
         [("viewfinder", String(localized: "Show", bundle: .ui), String(localized: "Point the camera; the right control gets marked.", bundle: .ui)),
          ("list.bullet", String(localized: "Follow", bundle: .ui), String(localized: "One step at a time, large and read aloud.", bundle: .ui)),
-         ("checkmark.circle", String(localized: "Verify", bundle: .ui), String(localized: "Say “done” and Kokobubu checks with the camera.", bundle: .ui))]
+         ("checkmark.circle", String(localized: "Verify", bundle: .ui), String(localized: "Say “done” and Kokobubu checks with the camera.", bundle: .ui)),
+         ("waveform", String(localized: "Talk", bundle: .ui), String(localized: "Any time, say “repeat”, “back”, “skip”, “wrong” or “new question”.", bundle: .ui))]
     }
 
     var body: some View {

@@ -25,18 +25,20 @@ struct SettingsView: View {
                     Picker(String(localized: "Interface language", bundle: .ui), selection: $settings.interfaceLanguage) {
                         ForEach(InterfaceLanguage.allCases) { Text($0.title).tag($0) }
                     }
-                    Toggle(String(localized: "Speak instructions aloud", bundle: .ui), isOn: $settings.speakAloud)
-                    Toggle(String(localized: "Sound effects", bundle: .ui), isOn: $settings.soundEffects)
-                    Toggle(String(localized: "Mascot", bundle: .ui), isOn: $settings.showMascot)
-                    Toggle(String(localized: "Hand animation", bundle: .ui), isOn: $settings.handAnimation)
-                    Toggle(String(localized: "Dial line", bundle: .ui), isOn: $settings.dialLine)
-                    Toggle(String(localized: "Photo notice", bundle: .ui), isOn: $settings.photoNotice)
+                    Toggle(isOn: $settings.speakAloud) { SettingLabel(title: String(localized: "Speak instructions aloud", bundle: .ui), detail: String(localized: "Kokobubu reads each step aloud. While VoiceOver is on, VoiceOver reads the steps instead.", bundle: .ui)) }
+                    Toggle(isOn: $settings.soundEffects) { SettingLabel(title: String(localized: "Sound effects", bundle: .ui), detail: String(localized: "Short sounds when the microphone opens, when a step is checked and when a task ends.", bundle: .ui)) }
+                    Toggle(isOn: $settings.showMascot) { SettingLabel(title: String(localized: "Mascot", bundle: .ui), detail: String(localized: "Kokobubu's character on the card shows what the app is doing.", bundle: .ui)) }
+                    Toggle(isOn: $settings.handAnimation) { SettingLabel(title: String(localized: "Hand animation", bundle: .ui), detail: String(localized: "A drawn hand on the camera image shows the movement to make.", bundle: .ui)) }
+                    Toggle(isOn: $settings.dialLine) { SettingLabel(title: String(localized: "Dial line", bundle: .ui), detail: String(localized: "A moving line on the camera image, from a dial to the position to turn it to.", bundle: .ui)) }
+                    Toggle(isOn: $settings.photoNotice) { SettingLabel(title: String(localized: "Photo notice", bundle: .ui), detail: String(localized: "A small icon on the screen for one second before each photo.", bundle: .ui)) }
                     if ar.hasDepthMesh {
-                        Toggle(String(localized: "Depth scan", bundle: .ui), isOn: $settings.depthScan)
+                        Toggle(isOn: $settings.depthScan) { SettingLabel(title: String(localized: "Depth scan", bundle: .ui), detail: String(localized: "Shows the LiDAR depth scan for a moment after each photo.", bundle: .ui)) }
                     }
-                    Toggle(String(localized: "Consent at every launch", bundle: .ui), isOn: $settings.consentEveryLaunch)
-                    Picker(String(localized: "Torch", bundle: .ui), selection: $settings.torch) {
+                    Toggle(isOn: $settings.consentEveryLaunch) { SettingLabel(title: String(localized: "Consent at every launch", bundle: .ui), detail: String(localized: "Shows the terms before you start, each time the app opens.", bundle: .ui)) }
+                    Picker(selection: $settings.torch) {
                         ForEach(TorchChoice.allCases) { Text($0.title).tag($0) }
+                    } label: {
+                        SettingLabel(title: String(localized: "Torch", bundle: .ui), detail: String(localized: "Automatic turns the light on in the dark and off when the task ends.", bundle: .ui))
                     }
                     LabeledContent(String(localized: "Voice", bundle: .ui), value: Speaker.voiceDescription(for: model.language.voice))
                 } footer: {
@@ -49,11 +51,13 @@ struct SettingsView: View {
                 }
                 Section {
                     DisclosureGroup(String(localized: "Advanced", bundle: .ui), isExpanded: $showAdvanced) {
-                        Picker(String(localized: "I speak", bundle: .ui), selection: $settings.languageName) {
+                        Picker(selection: $settings.languageName) {
                             Text("Automatic").tag(GuideSettings.automaticLanguage)
                             ForEach(UserLanguage.all) { Text($0.pickerTitle).tag($0.serverName) }
+                        } label: {
+                            SettingLabel(title: String(localized: "I speak", bundle: .ui), detail: String(localized: "The language Kokobubu speaks. Automatic answers in the language you last spoke.", bundle: .ui))
                         }
-                        Toggle(String(localized: "Live transcription", bundle: .ui), isOn: $settings.liveTranscription)
+                        Toggle(isOn: $settings.liveTranscription) { SettingLabel(title: String(localized: "Live transcription", bundle: .ui), detail: String(localized: "Your words appear while you speak, and the microphone closes when you finish.", bundle: .ui)) }
                         Picker(String(localized: "Screen orientation", bundle: .ui), selection: $settings.orientation) {
                             ForEach(OrientationChoice.allCases) { Text($0.title).tag($0) }
                         }
@@ -67,11 +71,11 @@ struct SettingsView: View {
                             }
                         }
                         Text(cameraNote).font(.caption).foregroundStyle(.secondary)
-                        Toggle(String(localized: "Verify each step", bundle: .ui), isOn: $settings.verifyEach)
-                        Toggle(String(localized: "Continue 5 s after a check", bundle: .ui), isOn: $settings.autoContinue)
+                        Toggle(isOn: $settings.verifyEach) { SettingLabel(title: String(localized: "Verify each step", bundle: .ui), detail: String(localized: "After each step, Kokobubu takes a close photo and checks it. When off, you confirm each step yourself.", bundle: .ui)) }
+                        Toggle(isOn: $settings.autoContinue) { SettingLabel(title: String(localized: "Continue 5 s after a check", bundle: .ui), detail: String(localized: "When a step passes its check, the next step starts by itself.", bundle: .ui)) }
                             .disabled(!settings.verifyEach)
-                        Toggle(String(localized: "Haptics", bundle: .ui), isOn: $settings.haptics)
-                        Toggle(String(localized: "Record tasks on screen", bundle: .ui), isOn: $settings.screenRecording)
+                        Toggle(isOn: $settings.haptics) { SettingLabel(title: String(localized: "Haptics", bundle: .ui), detail: String(localized: "Short vibrations when a step is right, when something goes wrong and when the camera is on the control.", bundle: .ui)) }
+                        Toggle(isOn: $settings.screenRecording) { SettingLabel(title: String(localized: "Record tasks on screen", bundle: .ui), detail: String(localized: "Saves each task as a video without sound on this iPhone. Share the last one below.", bundle: .ui)) }
                         #if DEBUG
                         Toggle(String(localized: "Record a demo video with your voice from the next launch", bundle: .ui), isOn: $settings.demoVideo)
                         #endif
@@ -188,6 +192,19 @@ struct SettingsView: View {
         case .noKey: String(localized: "The server has no API key", bundle: .ui)
         case .unreachable: String(localized: "Kokobubu is not reachable", bundle: .ui)
         case .unknown: String(localized: "Checking…", bundle: .ui)
+        }
+    }
+}
+
+/// A setting's name with one line under it that says what it does. VoiceOver reads both.
+private struct SettingLabel: View {
+    var title: String
+    var detail: String
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(verbatim: title)
+            Text(verbatim: detail).font(.footnote).foregroundStyle(.secondary)
         }
     }
 }

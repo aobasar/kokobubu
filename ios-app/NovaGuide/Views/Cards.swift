@@ -320,6 +320,7 @@ private struct FoldedBar: View {
                         .frame(minHeight: 44)
                         .background(Color.novaBlue, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 }
+                .accessibilityLabel(Text(verbatim: GuideText.spokenTitle(stepTitle)))
                 .disabled(model.isLocating || model.reassessing)
             } else {
                 CardMascot()
@@ -374,6 +375,7 @@ private struct MicButton: View {
         }
         .disabled(model.pulse == .thinking)
         .accessibilityLabel(Text(listening ? "Listening…" : "Tap and talk"))
+        .accessibilityHint(Text("Ask what you want to do, or say a command: done, repeat, back, skip, wrong or new question."))
         .onAppear { withAnimation(.easeInOut(duration: 1.1).repeatForever(autoreverses: true)) { glow = true } }
     }
 
@@ -763,6 +765,7 @@ private struct StepCard: View {
                     }
                 }
                 .buttonStyle(PrimaryButtonStyle(fill: model.feedback == .correct ? .novaGreen : .novaBlue))
+                .accessibilityLabel(Text(verbatim: GuideText.spokenTitle(primaryTitle)))
                 .disabled(busy)
             }
             let extras = extraButtons

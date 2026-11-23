@@ -1,16 +1,23 @@
 import AVFoundation
+import UIKit
 
-/// Reads steps aloud with the iOS system voice (project rules, Approved Exceptions, 2026-10-27).
+/// Reads steps aloud with the iOS system voice (project rules, Approved Exceptions, 2026-10-27). While VoiceOver runs,
+/// VoiceOver says them instead, in the user's own VoiceOver voice and speed, so two voices never talk at once.
 final class Speaker: NSObject, AVSpeechSynthesizerDelegate {
     private let synthesizer = AVSpeechSynthesizer()
     private var lastUtterance: AVSpeechUtterance?
     private var onFinish: (() -> Void)?
+    /// The last line handed to VoiceOver, until VoiceOver has said it.
+    private var announced: String?
+    private var announceTimeout: Task<Void, Never>?
 
     override init() {
         super.init()
         synthesizer.delegate = self
         // Playback, so the steps are heard even with the ring/silent switch on.
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: [.duckOthers])
+        NotificationCenter.default.addObserver(self, selector: #selector(announcementFinished(_:)),
+                                               name: UIAccessibility.announcementDidFinishNotification, object: nil)
     }
 
     /// Reads `text` in `voice`; words marked as printed on the device («warm») are read in `labelVoice`, so a Turkish
@@ -20,9 +27,14 @@ final class Speaker: NSObject, AVSpeechSynthesizerDelegate {
         self.onFinish = onFinish
         lastUtterance = nil
         synthesizer.stopSpeaking(at: .immediate)
+        endAnnouncement()
         guard !text.isEmpty else { return }
-        try? AVAudioSession.sharedInstance().setActive(true)
         let labelVoice = labelVoice ?? voice
+        if UIAccessibility.isVoiceOverRunning {
+            announce(text, voice: voice, labelVoice: labelVoice)
+            return
+        }
+        try? AVAudioSession.sharedInstance().setActive(true)
         let parts = labelVoice == voice
             ? [(GuideText.display(text), voice)]
             : GuideText.segments(text).map { ($0.text, $0.isLabel ? labelVoice : voice) }
@@ -69,10 +81,69 @@ final class Speaker: NSObject, AVSpeechSynthesizerDelegate {
         DispatchQueue.main.async { finished?() }
     }
 
-    var isSpeaking: Bool { synthesizer.isSpeaking }
+    var isSpeaking: Bool { synthesizer.isSpeaking || announced != nil }
 
+    /// VoiceOver can't be silenced from here; the user stops it with a two-finger tap. Its end no longer counts.
     func stop() {
         onFinish = nil
         synthesizer.stopSpeaking(at: .immediate)
+        endAnnouncement()
+    }
+
+    // MARK: VoiceOver
+
+    /// Queued after what VoiceOver is saying now, so it doesn't cut off the button the user just touched.
+    private func announce(_ text: String, voice: String, labelVoice: String) {
+        let line = Self.announcement(text, voice: voice, labelVoice: labelVoice,
+                                     voiceOverLanguage: Locale.preferredLanguages.first ?? "en")
+        announced = line.string
+        UIAccessibility.post(notification: .announcement, argument: line)
+        // In case VoiceOver never reports the end (it was turned off, or the line was dropped).
+        let seconds = Self.announcementSeconds(line.string)
+        announceTimeout = Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(seconds))
+            guard !Task.isCancelled, let self, self.announced == line.string else { return }
+            self.finishAnnouncement()
+        }
+    }
+
+    /// The line for VoiceOver. VoiceOver speaks the iPhone's language; a part in another language is marked with it, so
+    /// a printed English label, or a step in the language the user speaks, gets the right voice.
+    static func announcement(_ text: String, voice: String, labelVoice: String, voiceOverLanguage: String) -> NSAttributedString {
+        let line = NSMutableAttributedString()
+        for segment in GuideText.segments(text) {
+            let language = segment.isLabel ? labelVoice : voice
+            var attributes: [NSAttributedString.Key: Any] = [:]
+            if !language.hasPrefix(String(voiceOverLanguage.prefix(2))) {
+                attributes[.accessibilitySpeechLanguage] = language
+            }
+            line.append(NSAttributedString(string: segment.text, attributes: attributes))
+        }
+        line.addAttribute(.accessibilitySpeechQueueAnnouncement, value: true, range: NSRange(location: 0, length: line.length))
+        return line
+    }
+
+    /// A generous guess at how long VoiceOver takes to say a line, at a slow speaking rate.
+    static func announcementSeconds(_ text: String) -> Double { 3 + Double(text.count) * 0.09 }
+
+    @objc private func announcementFinished(_ note: Notification) {
+        let said = note.userInfo?[UIAccessibility.announcementStringValueUserInfoKey] as? String
+        DispatchQueue.main.async { [weak self] in
+            guard let self, let announced = self.announced, said == announced else { return }
+            self.finishAnnouncement()
+        }
+    }
+
+    private func finishAnnouncement() {
+        endAnnouncement()
+        let finished = onFinish
+        onFinish = nil
+        finished?()
+    }
+
+    private func endAnnouncement() {
+        announced = nil
+        announceTimeout?.cancel()
+        announceTimeout = nil
     }
 }

@@ -196,10 +196,14 @@ final class GuideModel: ObservableObject {
             && feedback != .checking && feedback != .correct
         return SoundGuidance.Context(
             enabled: settings.soundGuidance || voiceOver, active: waitsForUser, busy: speaker.isSpeaking,
-            speech: settings.speakAloud || voiceOver, haptics: settings.haptics, marker: ar.marker,
+            speech: speaksAloud, haptics: settings.haptics, marker: ar.marker,
             size: ar.arView.bounds.size, distance: ar.currentDistance, step: stepIndex, touch: currentStep?.touch,
             language: language)
     }
+
+    /// Lines are spoken: by Kokobubu's voice when Settings has it on, and always by VoiceOver while it runs, since a
+    /// VoiceOver user can't read them (Speaker hands them to VoiceOver then).
+    var speaksAloud: Bool { settings.speakAloud || SoundGuidance.voiceOverRunning }
 
     /// The user may not see the screen: VoiceOver or Settings › Sound guidance is on.
     var nonvisual: Bool { settings.soundGuidance || SoundGuidance.voiceOverRunning }
@@ -355,17 +359,22 @@ final class GuideModel: ObservableObject {
         try? await Task.sleep(for: .seconds(Self.photoNoticeSeconds))
     }
 
+    /// How to start, and the voice commands, said once after the greeting the first time VoiceOver is on.
+    static let voiceOverIntro = "Double-tap the microphone button, then say what you want to do. During the steps you can say “done”, “repeat”, “back”, “skip”, “wrong” or “new question”."
+
     /// Says the fixed greeting once per task, with no model call.
     func greet() {
         guard phase == .asking, plan == nil, !greeted else { return }
         greeted = true
-        speak(language.phrase("Kokobubu is ready to help."))
+        var line = language.phrase("Kokobubu is ready to help.")
+        if SoundGuidance.voiceOverRunning, settings.takeVoiceOverIntro() { line += " " + language.phrase(Self.voiceOverIntro) }
+        speak(line)
     }
 
     /// The task's first tap: Nova asks, and the microphone opens when it has finished, so it doesn't hear itself.
     private func askBeforeListening() {
         awaitingFirstTap = false
-        guard settings.speakAloud else {
+        guard speaksAloud else {
             startListening()
             return
         }
@@ -544,7 +553,7 @@ final class GuideModel: ObservableObject {
 
     private func acknowledge(_ question: String) {
         if settings.isAutomaticLanguage { heardLanguage(UserLanguage.guess(question)?.serverName) }
-        guard settings.speakAloud else { return }
+        guard speaksAloud else { return }
         speaker.speak(language.phrase(nextLookingPhrase()), voice: language.voice)
     }
 
@@ -1749,7 +1758,7 @@ final class GuideModel: ObservableObject {
     }
 
     private func speak(_ text: String) {
-        guard settings.speakAloud else { return }
+        guard speaksAloud else { return }
         speaker.speak(text, voice: language.voice, labelVoice: UserLanguage.voice(forLanguageNamed: plan?.labelLanguage))
     }
 

@@ -27,4 +27,9 @@ enum GuideText {
     static func display(_ text: String) -> String {
         segments(text).map { $0.isLabel ? "“\($0.text)”" : $0.text }.joined()
     }
+
+    /// A button title for VoiceOver, without the arrow it would read as "right arrow".
+    static func spokenTitle(_ title: String) -> String {
+        title.replacingOccurrences(of: "→", with: "").trimmingCharacters(in: .whitespaces)
+    }
 }

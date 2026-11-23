@@ -1163,3 +1163,54 @@ final class TouchHintTests: XCTestCase {
         XCTAssertEqual(guidance.line(for: .left, context), "Turn the phone left")
     }
 }
+
+final class VoiceOverTests: XCTestCase {
+    private let queue = NSAttributedString.Key.accessibilitySpeechQueueAnnouncement
+    private let language = NSAttributedString.Key.accessibilitySpeechLanguage
+
+    func testALineForVoiceOverWaitsItsTurnInVoiceOversOwnVoice() {
+        let line = Speaker.announcement("Turn «Start» to the right.", voice: "en-US", labelVoice: "en-US", voiceOverLanguage: "en-US")
+        XCTAssertEqual(line.string, "Turn Start to the right.")
+        XCTAssertEqual(line.attribute(queue, at: 0, effectiveRange: nil) as? Bool, true)
+        XCTAssertEqual(line.attribute(queue, at: line.length - 1, effectiveRange: nil) as? Bool, true)
+        XCTAssertNil(line.attribute(language, at: 0, effectiveRange: nil))
+        XCTAssertNil(line.attribute(language, at: 6, effectiveRange: nil))
+    }
+
+    func testOnlyPartsInAnotherLanguageAreMarked() {
+        let line = Speaker.announcement("«Start» düğmesine bas.", voice: "tr-TR", labelVoice: "en-US", voiceOverLanguage: "tr-TR")
+        XCTAssertEqual(line.string, "Start düğmesine bas.")
+        XCTAssertEqual(line.attribute(language, at: 0, effectiveRange: nil) as? String, "en-US")
+        XCTAssertNil(line.attribute(language, at: 7, effectiveRange: nil))
+        let english = Speaker.announcement("Press it.", voice: "en-US", labelVoice: "en-US", voiceOverLanguage: "tr-TR")
+        XCTAssertEqual(english.attribute(language, at: 0, effectiveRange: nil) as? String, "en-US")
+    }
+
+    func testTheIntroductionIsSaidOnlyOnce() {
+        let defaults = UserDefaults(suiteName: "VoiceOverTests")!
+        defaults.removePersistentDomain(forName: "VoiceOverTests")
+        let settings = GuideSettings(defaults: defaults)
+        XCTAssertTrue(settings.takeVoiceOverIntro())
+        XCTAssertFalse(settings.takeVoiceOverIntro())
+        XCTAssertFalse(GuideSettings(defaults: defaults).takeVoiceOverIntro())
+    }
+
+    /// Every language's introduction is translated, and every command it names is one Kokobubu understands.
+    func testTheIntroductionNamesRealCommands() {
+        for language in UserLanguage.all {
+            let intro = language.phrase(GuideModel.voiceOverIntro)
+            if language.serverName != "English" { XCTAssertNotEqual(intro, GuideModel.voiceOverIntro, language.serverName) }
+            let quoted = intro.components(separatedBy: "“").dropFirst().compactMap { $0.components(separatedBy: "”").first }
+            XCTAssertEqual(quoted.count, 6, language.serverName)
+            for command in quoted {
+                XCTAssertNotNil(VoiceCommand.match(command), "\(language.serverName): \(command)")
+            }
+            XCTAssertFalse(intro.contains("«"), "«» marks printed labels: \(language.serverName)")
+        }
+    }
+
+    func testButtonTitlesLoseTheirArrowForVoiceOver() {
+        XCTAssertEqual(GuideText.spokenTitle("I've done it →"), "I've done it")
+        XCTAssertEqual(GuideText.spokenTitle("Finish"), "Finish")
+    }
+}

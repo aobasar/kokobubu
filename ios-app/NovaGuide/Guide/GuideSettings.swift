@@ -388,6 +388,13 @@ final class GuideSettings: ObservableObject {
 
     var isAutomaticLanguage: Bool { languageName == Self.automaticLanguage }
 
+    /// True only the first time: the VoiceOver introduction (how to start, the voice commands) is said once.
+    func takeVoiceOverIntro() -> Bool {
+        guard !defaults.bool(forKey: "voiceOverIntroduced") else { return false }
+        defaults.set(true, forKey: "voiceOverIntroduced")
+        return true
+    }
+
     /// The chosen language; with Automatic, the iPhone's language until the user speaks.
     var language: UserLanguage {
         isAutomaticLanguage ? UserLanguage.matching(preferred: preferredLanguages) : UserLanguage.named(languageName)

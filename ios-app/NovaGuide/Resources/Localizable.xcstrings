@@ -3233,6 +3233,196 @@
           }
         }
       }
+    },
+    "Kokobubu reads each step aloud. While VoiceOver is on, VoiceOver reads the steps instead.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kokobubu her adımı sesli okur. VoiceOver açıkken adımları VoiceOver okur."
+          }
+        }
+      }
+    },
+    "Short sounds when the microphone opens, when a step is checked and when a task ends.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofon açılınca, adım kontrol edilince ve görev bitince kısa sesler çalar."
+          }
+        }
+      }
+    },
+    "Kokobubu's character on the card shows what the app is doing.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Karttaki Kokobubu karakteri uygulamanın ne yaptığını gösterir."
+          }
+        }
+      }
+    },
+    "A drawn hand on the camera image shows the movement to make.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamera görüntüsündeki çizili bir el yapılacak hareketi gösterir."
+          }
+        }
+      }
+    },
+    "A moving line on the camera image, from a dial to the position to turn it to.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kamera görüntüsünde, kadrandan çevrilmesi gereken konuma giden hareketli bir çizgi."
+          }
+        }
+      }
+    },
+    "A small icon on the screen for one second before each photo.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her fotoğraftan önce bir saniye ekranda küçük bir simge görünür."
+          }
+        }
+      }
+    },
+    "Shows the LiDAR depth scan for a moment after each photo.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her fotoğraftan sonra LiDAR derinlik taramasını kısa bir süre gösterir."
+          }
+        }
+      }
+    },
+    "Shows the terms before you start, each time the app opens.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uygulama her açıldığında, başlamadan önce koşulları gösterir."
+          }
+        }
+      }
+    },
+    "Automatic turns the light on in the dark and off when the task ends.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otomatik: ışık karanlıkta yanar, görev bitince söner."
+          }
+        }
+      }
+    },
+    "The language Kokobubu speaks. Automatic answers in the language you last spoke.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kokobubu'nun konuştuğu dil. Otomatik: en son konuştuğun dilde cevap verir."
+          }
+        }
+      }
+    },
+    "Your words appear while you speak, and the microphone closes when you finish.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konuşurken sözlerin ekranda görünür; bitirince mikrofon kapanır."
+          }
+        }
+      }
+    },
+    "After each step, Kokobubu takes a close photo and checks it. When off, you confirm each step yourself.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her adımdan sonra Kokobubu yakından fotoğraf çekip kontrol eder. Kapalıyken her adımı sen onaylarsın."
+          }
+        }
+      }
+    },
+    "When a step passes its check, the next step starts by itself.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adım kontrolü geçince sonraki adım kendiliğinden başlar."
+          }
+        }
+      }
+    },
+    "Short vibrations when a step is right, when something goes wrong and when the camera is on the control.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adım doğru olunca, bir sorun çıkınca ve kamera kontrole gelince kısa titreşimler."
+          }
+        }
+      }
+    },
+    "Saves each task as a video without sound on this iPhone. Share the last one below.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her görevi bu iPhone'da sessiz video olarak kaydeder. Sonuncusunu aşağıdan paylaşabilirsin."
+          }
+        }
+      }
+    },
+    "Double-tap the microphone button, then say what you want to do. During the steps you can say “done”, “repeat”, “back”, “skip”, “wrong” or “new question”.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mikrofon düğmesine iki kez dokun, sonra ne yapmak istediğini söyle. Adımlarda “yaptım”, “tekrarla”, “geri”, “geç”, “yanlış” veya “yeni soru” diyebilirsin."
+          }
+        }
+      }
+    },
+    "Talk": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konuş"
+          }
+        }
+      }
+    },
+    "Any time, say “repeat”, “back”, “skip”, “wrong” or “new question”.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İstediğin an “tekrarla”, “geri”, “geç”, “yanlış” veya “yeni soru” de."
+          }
+        }
+      }
+    },
+    "Ask what you want to do, or say a command: done, repeat, back, skip, wrong or new question.": {
+      "localizations": {
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne yapmak istediğini sor ya da bir komut söyle: yaptım, tekrarla, geri, geç, yanlış veya yeni soru."
+          }
+        }
+      }
     }
   }
 }

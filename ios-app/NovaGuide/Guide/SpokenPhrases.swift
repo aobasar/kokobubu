@@ -6,6 +6,8 @@ import Foundation
 enum SpokenPhrases {
     static let table: [String: [String: String]] = [
         "Spanish": [
+            "Double-tap the microphone button, then say what you want to do. During the steps you can say “done”, “repeat”, “back”, “skip”, “wrong” or “new question”.":
+                "Toca dos veces el botón del micrófono y di qué quieres hacer. Durante los pasos puedes decir “listo”, “repite”, “volver”, “saltar”, “está mal” o “nueva pregunta”.",
             "Kokobubu is ready to help.": "Kokobubu está listo para ayudarte.",
             "How can I help you?": "¿Cómo puedo ayudarte?",
             "Let me look…": "Déjame ver…",
@@ -34,6 +36,8 @@ enum SpokenPhrases {
             "{now} is set.": "{now} está ajustado.",
         ],
         "Mandarin Chinese": [
+            "Double-tap the microphone button, then say what you want to do. During the steps you can say “done”, “repeat”, “back”, “skip”, “wrong” or “new question”.":
+                "双击麦克风按钮,然后说出你想做什么。在步骤中,你可以说“好了”、“重复”、“返回”、“跳过”、“不对”或“新问题”。",
             "Kokobubu is ready to help.": "Kokobubu 准备好帮你了。",
             "How can I help you?": "我能帮你做什么?",
             "Let me look…": "让我看看…",
@@ -62,6 +66,8 @@ enum SpokenPhrases {
             "{now} is set.": "已设为 {now}。",
         ],
         "Hindi": [
+            "Double-tap the microphone button, then say what you want to do. During the steps you can say “done”, “repeat”, “back”, “skip”, “wrong” or “new question”.":
+                "माइक्रोफ़ोन बटन पर दो बार टैप करें, फिर बताएं कि आप क्या करना चाहते हैं। चरणों के दौरान आप “हो गया”, “दोहराओ”, “वापस”, “छोड़ो”, “गलत” या “नया सवाल” कह सकते हैं।",
             "Kokobubu is ready to help.": "Kokobubu मदद के लिए तैयार है।",
             "How can I help you?": "मैं आपकी क्या मदद कर सकता हूँ?",
             "Let me look…": "मुझे देखने दीजिए…",
@@ -90,6 +96,8 @@ enum SpokenPhrases {
             "{now} is set.": "{now} सेट हो गया।",
         ],
         "Arabic": [
+            "Double-tap the microphone button, then say what you want to do. During the steps you can say “done”, “repeat”, “back”, “skip”, “wrong” or “new question”.":
+                "انقر نقرًا مزدوجًا على زر الميكروفون، ثم قل ما تريد فعله. أثناء الخطوات يمكنك أن تقول “تم” أو “كرر” أو “ارجع” أو “تخطى” أو “خطأ” أو “سؤال جديد”.",
             "Kokobubu is ready to help.": "كوكوبوبو جاهز للمساعدة.",
             "How can I help you?": "كيف يمكنني مساعدتك؟",
             "Let me look…": "دعني أنظر…",
@@ -118,6 +126,8 @@ enum SpokenPhrases {
             "{now} is set.": "تم الضبط على {now}.",
         ],
         "Portuguese": [
+            "Double-tap the microphone button, then say what you want to do. During the steps you can say “done”, “repeat”, “back”, “skip”, “wrong” or “new question”.":
+                "Toque duas vezes no botão do microfone e diga o que você quer fazer. Durante os passos, você pode dizer “pronto”, “repita”, “voltar”, “pular”, “errado” ou “nova pergunta”.",
             "Kokobubu is ready to help.": "O Kokobubu está pronto para ajudar.",
             "How can I help you?": "Como posso ajudar você?",
             "Let me look…": "Deixa eu ver…",
