@@ -40,7 +40,7 @@ flowchart LR
 | Muse Spark 1.3 | Reads the frame and its labels, plans the steps, asks a question when it needs one, and checks each step against its success condition |
 | SAM 3.1 | Finds the control that Muse Spark named, so the mark sits on the real knob or button |
 | ARKit and LiDAR | Keep the mark in place while the phone moves. They do no recognition |
-| iOS system voice | Reads the steps aloud |
+| iOS system voice | Reads the steps aloud. With VoiceOver on, VoiceOver reads them instead |
 
 The API key stays on the server and never ships in the app. The app sends frames and audio only when you ask, and the consent screen says so first. See the [privacy page](https://www.aobasar.com/projects/kokobubu/legal/).
 
@@ -62,6 +62,16 @@ The iPhone app never calls the models directly. It talks to a small Python serve
 - **Models:** only Standard models, pinned by exact model ID. A response from a Contributor model is discarded.
 - **Data:** the server passes frames and audio to the models and doesn't keep them. It logs usage per invite code to measure cost and speed. Recording mode, off by default, saves requests only for invitations that allow it.
 - **Region:** requests from the Meta Model API's Restricted Territories are refused.
+
+## Using it with VoiceOver
+
+Kokobubu can be used without looking at the screen. A blind tester's feedback shaped this part.
+
+- **One voice.** With VoiceOver on, VoiceOver reads every step and message in your own VoiceOver voice and speed, after what it is already saying. Kokobubu's own voice stays quiet, so the two never talk at once.
+- **Sound guidance.** Beeps lead the camera to the control: from the left or right ear, higher when it is above, faster as it gets closer to the middle. At the middle the phone taps once and Kokobubu says how far ahead the control is, and how to find it by touch. It is always on with VoiceOver; headphones help you hear left and right.
+- **Voice commands.** During the steps, say "done", "repeat", "back", "skip", "wrong" or "new question". The first time the app opens with VoiceOver on, it says how to start and lists these commands. They are also on the "How Kokobubu works" screen.
+- **Actions on the target.** On the marked control, swipe up or down for "Where is it?" and "Say it again".
+- **Settings.** Every setting says what it does, and VoiceOver reads it.
 
 ## Repository
 
