@@ -2,6 +2,8 @@
 
 **Shows you where to touch. Checks you got it right.**
 
+New since the hackathon: it works with VoiceOver, and sound leads you to the control. See [Using it with VoiceOver](#using-it-with-voiceover).
+
 [![Watch the Kokobubu demo video on YouTube](docs/cover.jpg)](https://www.youtube.com/watch?v=xyJxzW4g8xU)
 
 Kokobubu is an iPhone app that shows you how to use a physical device. Point your iPhone at a washing machine, a screen or a control panel and ask out loud. It reads the labels, marks the exact control in AR, guides you one step at a time, and checks your work with the camera where a photo can show the result.
@@ -18,6 +20,8 @@ Built for the Meta Global AI Developer Hackathon, Oct 26 – Nov 4, 2026. Track:
 ## Why I built it
 
 When I moved to the US, I was still learning English. I stood in front of a washing machine translating every word, and I once shrank my clothes on the wrong dryer setting. How do you ask for help with a button you can't name?
+
+After the contest, I shared Kokobubu with a friend who is blind. That talk changed it: now sound and VoiceOver can lead you to a button you can't see.
 
 Kokobubu is for people living far from home, people getting used to new technology, and anyone afraid of doing it wrong.
 
@@ -65,7 +69,7 @@ The iPhone app never calls the models directly. It talks to a small Python serve
 
 ## Using it with VoiceOver
 
-Kokobubu can be used without looking at the screen. A blind tester's feedback shaped this part.
+Kokobubu can be used without looking at the screen. This part came after the hackathon. So far it rests on one blind friend's feedback.
 
 - **One voice.** With VoiceOver on, VoiceOver reads every step and message in your own VoiceOver voice and speed, after what it is already saying. Kokobubu's own voice stays quiet, so the two never talk at once.
 - **Sound guidance.** Beeps lead the camera to the control: from the left or right ear, higher when it is above, faster as it gets closer to the middle. At the middle the phone taps once and Kokobubu says how far ahead the control is, and how to find it by touch. It is always on with VoiceOver; headphones help you hear left and right.
@@ -130,8 +134,12 @@ An experimental prototype. Tested in Turkish and English; other languages are ex
 
 ## How it was made
 
-All of this repository was built during the event, starting Oct 26, 2026; the history starts there. It was developed with the help of AI coding tools. The app's mascot and icon, the device images in the browser examples, and the comic panels in the demo video were generated with Muse Image. The mascot's animation and the video's editing and music were made with code, using the same AI coding tools. No video-generation model was used. It uses Apple's system frameworks and no third-party code packages.
+The hackathon version was built during the event, starting Oct 26, 2026 (tag [v0.1.0-hackathon](https://github.com/aobasar/kokobubu/releases/tag/v0.1.0-hackathon)); the history starts there. VoiceOver support and sound guidance came after it. It was developed with the help of AI coding tools. The app's mascot and icon, the device images in the browser examples, and the comic panels in the demo video were generated with Muse Image. The mascot's animation and the video's editing and music were made with code, using the same AI coding tools. No video-generation model was used. It uses Apple's system frameworks and no third-party code packages.
 
 ## License
 
 Code: [GNU AGPL-3.0](LICENSE). The Kokobubu name and mascot are not licensed: please don't use them for your own product.
+
+## Trademarks
+
+iPhone is a trademark of Apple Inc., registered in the U.S. and other countries and regions. VoiceOver, ARKit, TestFlight, Xcode, SwiftUI and App Store Connect are trademarks of Apple Inc. Meta and the names of Meta's models belong to Meta Platforms, Inc. YouTube is a trademark of Google LLC. Other names belong to their owners. Kokobubu is independent and is not affiliated with or approved by Apple, Meta or Google.
